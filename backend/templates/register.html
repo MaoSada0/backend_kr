@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Регистрация — FileShare{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+
+{% block body %}
+<div class="auth-card">
+  <div class="auth-logo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round"
+        d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
+    </svg>
+    FileShare
+  </div>
+
+  <h1>Создать аккаунт</h1>
+  <p class="subtitle">Зарегистрируйтесь, чтобы начать</p>
+
+  <form method="post" action="{% url 'register' %}" novalidate>
+    {% csrf_token %}
+
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email"
+             value="{{ email|default:'' }}"
+             required placeholder="you@example.com" autocomplete="email">
+      {% if errors.email %}
+        <span class="field-error">{{ errors.email }}</span>
+      {% endif %}
+    </div>
+
+    <div class="form-group">
+      <label for="password">Пароль</label>
+      <input type="password" id="password" name="password"
+             required placeholder="Минимум 8 символов" autocomplete="new-password">
+      {% if errors.password %}
+        <span class="field-error">{{ errors.password }}</span>
+      {% endif %}
+    </div>
+
+    <div class="form-group">
+      <label for="password_confirm">Повторите пароль</label>
+      <input type="password" id="password_confirm" name="password_confirm"
+             required placeholder="••••••••" autocomplete="new-password">
+      {% if errors.password_confirm %}
+        <span class="field-error">{{ errors.password_confirm }}</span>
+      {% endif %}
+    </div>
+
+    <div class="form-submit">
+      <button type="submit" class="btn btn-primary btn-block">Зарегистрироваться</button>
+    </div>
+  </form>
+
+  <p class="auth-footer">
+    Уже есть аккаунт? <a href="{% url 'login' %}">Войти</a>
+  </p>
+</div>
+{% endblock %}

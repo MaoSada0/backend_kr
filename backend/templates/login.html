@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Войти — FileShare{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+
+{% block body %}
+<div class="auth-card">
+  <div class="auth-logo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round"
+        d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
+    </svg>
+    FileShare
+  </div>
+
+  <h1>Войти в аккаунт</h1>
+  <p class="subtitle">Управляйте своими файлами</p>
+
+  {% if error %}
+    <div class="alert alert-error">{{ error }}</div>
+  {% endif %}
+
+  <form method="post" action="{% url 'login' %}" novalidate>
+    {% csrf_token %}
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email"
+             value="{{ email|default:'' }}"
+             required placeholder="you@example.com" autocomplete="email">
+    </div>
+    <div class="form-group">
+      <label for="password">Пароль</label>
+      <input type="password" id="password" name="password"
+             required placeholder="••••••••" autocomplete="current-password">
+    </div>
+    <div class="form-submit">
+      <button type="submit" class="btn btn-primary btn-block">Войти</button>
+    </div>
+  </form>
+
+  <p class="auth-footer">
+    Нет аккаунта? <a href="{% url 'register' %}">Зарегистрироваться</a>
+  </p>
+</div>
+{% endblock %}

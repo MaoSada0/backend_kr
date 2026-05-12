@@ -1,0 +1,11 @@
+report/
+.DS_Store
+.idea/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.env
+.venv/
+venv/
+*.sqlite3
+staticfiles/
